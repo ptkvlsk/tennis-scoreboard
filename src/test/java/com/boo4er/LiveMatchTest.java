@@ -9,20 +9,26 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class LiveMatchTest {
     @Test
-    void shouldReturnFirstPlayerWhenFirstPlayerNamePassed() {
+    void returnFirstPlayerWhenFirstPlayerNamePassed() {
         LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), "Ivan", "Petr", new Match());
-        assertEquals(GamePlayer.FIRST, liveMatch.playerName("Ivan"));
+        assertEquals(GamePlayer.FIRST, liveMatch.fiendPlayerByName("Ivan"));
     }
 
     @Test
-    void shouldReturnSecondPlayerWhenSecondPlayerNamePassed() {
+    void returnSecondPlayerWhenSecondPlayerNamePassed() {
         LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), "Ivan", "Petr", new Match());
-        assertEquals(GamePlayer.SECOND, liveMatch.playerName("Petr"));
+        assertEquals(GamePlayer.SECOND, liveMatch.fiendPlayerByName("Petr"));
     }
 
     @Test
-    void shouldThrowExceptionWhenUnknownPlayerNamePassed() {
+    void throwExceptionWhenUnknownPlayerNamePassed() {
         LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), "Ivan", "Petr", new Match());
-        assertThrows(IllegalArgumentException.class, () -> liveMatch.playerName("Vlad"));
+        assertThrows(IllegalArgumentException.class, () -> liveMatch.fiendPlayerByName("Vlad"));
     }
+
+//    @Test
+//    void throwExceptionWhenNullPlayerNamePassed(){
+//        LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), null, "Petr", new Match());
+//        assertThrows(IllegalArgumentException.class, () -> liveMatch.fiendPlayerByName(null));
+//    }
 }
