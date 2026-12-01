@@ -11,24 +11,19 @@ public class LiveMatchTest {
     @Test
     void returnFirstPlayerWhenFirstPlayerNamePassed() {
         LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), "Ivan", "Petr", new Match());
-        assertEquals(GamePlayer.FIRST, liveMatch.fiendPlayerByName("Ivan"));
+        assertEquals(GamePlayer.FIRST, liveMatch.findPlayerByName("Ivan"));
     }
 
     @Test
     void returnSecondPlayerWhenSecondPlayerNamePassed() {
         LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), "Ivan", "Petr", new Match());
-        assertEquals(GamePlayer.SECOND, liveMatch.fiendPlayerByName("Petr"));
+        assertEquals(GamePlayer.SECOND, liveMatch.findPlayerByName("Petr"));
     }
 
     @Test
     void throwExceptionWhenUnknownPlayerNamePassed() {
         LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), "Ivan", "Petr", new Match());
-        assertThrows(IllegalArgumentException.class, () -> liveMatch.fiendPlayerByName("Vlad"));
+        assertThrows(IllegalArgumentException.class, () -> liveMatch.findPlayerByName("Vlad"));
     }
 
-//    @Test
-//    void throwExceptionWhenNullPlayerNamePassed(){
-//        LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), null, "Petr", new Match());
-//        assertThrows(IllegalArgumentException.class, () -> liveMatch.fiendPlayerByName(null));
-//    }
 }

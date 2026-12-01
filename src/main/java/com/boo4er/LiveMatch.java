@@ -4,7 +4,7 @@ import java.util.UUID;
 
 public record LiveMatch(UUID matchId, String firstPlayerName, String secondPlayerName, Match match) {
 
-    public GamePlayer fiendPlayerByName(String name) {
+    public GamePlayer findPlayerByName(String name) {
         if (name.equals(firstPlayerName)) {
             return GamePlayer.FIRST;
         }
