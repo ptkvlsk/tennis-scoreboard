@@ -42,6 +42,7 @@ public class LiveMatchStorageTest {
         });
     }
 
+    @Test
     void matchNotCreatedWhenSecondPlayerNameIsEmpty() {
         LiveMatchStorage storage = new LiveMatchStorage();
         assertThrows(IllegalArgumentException.class, () -> {

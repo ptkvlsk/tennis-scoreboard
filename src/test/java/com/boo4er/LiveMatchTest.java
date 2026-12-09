@@ -26,4 +26,16 @@ public class LiveMatchTest {
         assertThrows(IllegalArgumentException.class, () -> liveMatch.findPlayerByName("Vlad"));
     }
 
+    @Test
+    void returnPlayerWhenFirstPlayerNameDifferentCase(){
+        LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), "Ivan", "Petr", new Match());
+        assertEquals(GamePlayer.FIRST, liveMatch.findPlayerByName("ivan"));
+    }
+
+    @Test
+    void throwExceptionWhenInputNull(){
+        LiveMatch liveMatch = new LiveMatch(UUID.randomUUID(), "Ivan", "Petr", new Match());
+        assertThrows(IllegalArgumentException.class, () -> liveMatch.findPlayerByName(null));
+    }
+
 }
