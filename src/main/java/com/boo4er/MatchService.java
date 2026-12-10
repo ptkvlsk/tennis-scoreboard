@@ -12,9 +12,12 @@ public class MatchService {
     }
 
     public LiveMatch scorePoint(UUID matchId, String playerName) {
+
         LiveMatch liveMatch = storage.findLiveMatch(matchId);
         GamePlayer player = liveMatch.findPlayerByName(playerName);
-        liveMatch.match().scorePoint(player);
-        return liveMatch;
+        synchronized (liveMatch.match()) {
+            liveMatch.match().scorePoint(player);
+            return liveMatch;
+        }
     }
 }
