@@ -85,4 +85,17 @@ public class MatchServiceTest {
 
         assertEquals(new SetScore(5, 0), live.match().getCurrentSetScore());
     }
+
+    @Test
+    void snapshotGetZeroScoreWinnerNullWhenMatchJustCreated(){
+        LiveMatchStorage storage = new LiveMatchStorage();
+        LiveMatch live = storage.addLiveMatch("Ivan", "Petr");
+        MatchService service = new MatchService(storage);
+
+        assertEquals(
+                new MatchSnapshot(new PlayerSnapshot("Ivan",0,0,0,null),
+                        new PlayerSnapshot("Petr",0,0,0,null),null),
+                service.getMatchSnapshot(live.matchId()));
+
+    }
 }
