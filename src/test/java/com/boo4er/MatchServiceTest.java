@@ -87,14 +87,47 @@ public class MatchServiceTest {
     }
 
     @Test
-    void snapshotGetZeroScoreWinnerNullWhenMatchJustCreated(){
+    void snapshotGetZeroScoreWinnerNullWhenMatchJustCreated() {
         LiveMatchStorage storage = new LiveMatchStorage();
         LiveMatch live = storage.addLiveMatch("Ivan", "Petr");
         MatchService service = new MatchService(storage);
 
         assertEquals(
-                new MatchSnapshot(new PlayerSnapshot("Ivan",0,0,0,null),
-                        new PlayerSnapshot("Petr",0,0,0,null),null),
+                new MatchSnapshot(new PlayerSnapshot("Ivan", 0, 0, 0, null),
+                        new PlayerSnapshot("Petr", 0, 0, 0, null), null),
+                service.getMatchSnapshot(live.matchId()));
+
+    }
+
+    @Test
+    void snapshotGetOneToZeroWhenFirstPlayerScorePoint() {
+        LiveMatchStorage storage = new LiveMatchStorage();
+        LiveMatch live = storage.addLiveMatch("Ivan", "Petr");
+        MatchService service = new MatchService(storage);
+
+        service.scorePoint(live.matchId(), "Ivan");
+
+        assertEquals(
+                new MatchSnapshot(new PlayerSnapshot("Ivan", 1, 0, 0, null),
+                        new PlayerSnapshot("Petr", 0, 0, 0, null), null),
+                service.getMatchSnapshot(live.matchId()));
+
+    }
+
+    @Test
+    void snapshotGetOneToZeroWhenFirstPlayerWinOneGame() {
+        LiveMatchStorage storage = new LiveMatchStorage();
+        LiveMatch live = storage.addLiveMatch("Ivan", "Petr");
+        MatchService service = new MatchService(storage);
+
+        service.scorePoint(live.matchId(), "Ivan");
+        service.scorePoint(live.matchId(), "Ivan");
+        service.scorePoint(live.matchId(), "Ivan");
+        service.scorePoint(live.matchId(), "Ivan");
+
+        assertEquals(
+                new MatchSnapshot(new PlayerSnapshot("Ivan", 0, 1, 0, null),
+                        new PlayerSnapshot("Petr", 0, 0, 0, null), null),
                 service.getMatchSnapshot(live.matchId()));
 
     }

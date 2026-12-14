@@ -30,18 +30,26 @@ public class MatchService {
 
     private MatchSnapshot buildSnapshot(LiveMatch liveMatch) {
         Match match = liveMatch.match();
+        MatchScore sets = match.getMatchScore();
+        SetScore games = match.getCurrentSetScore();
+        GameScore points = match.getCurrentGameScore();
+
         PlayerSnapshot firstPlayer = new PlayerSnapshot(
                 liveMatch.firstPlayerName(),
-                match.getMatchScore().firstPlayerSets(),
-                match.getCurrentSetScore().firstPlayerGames(),
-                match.getCurrentGameScore().firstPlayerScore(), null
+                points.firstPlayerScore(),
+                games.firstPlayerGames(),
+                sets.firstPlayerSets(),
+                null
         );
+
         PlayerSnapshot secondPlayer = new PlayerSnapshot(
                 liveMatch.secondPlayerName(),
-                match.getMatchScore().secondPlayerSets(),
-                match.getCurrentSetScore().secondPlayerGames(),
-                match.getCurrentGameScore().secondPlayerScore(), null
+                points.secondPlayerScore(),
+                games.secondPlayerGames(),
+                sets.secondPlayerSets(),
+                null
         );
+
         String winnerName = null;
 
         return new MatchSnapshot(firstPlayer, secondPlayer, winnerName);
