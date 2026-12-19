@@ -49,8 +49,11 @@ public class MatchService {
                 sets.secondPlayerSets(),
                 null
         );
-
         String winnerName = null;
+        if (match.isFinished()) {
+            GamePlayer winner = match.findWinner();
+            winnerName = GamePlayer.FIRST == winner ? liveMatch.firstPlayerName() : liveMatch.secondPlayerName();
+        }
 
         return new MatchSnapshot(firstPlayer, secondPlayer, winnerName);
 

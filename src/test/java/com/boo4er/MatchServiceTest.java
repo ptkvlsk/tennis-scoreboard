@@ -131,4 +131,57 @@ public class MatchServiceTest {
                 service.getMatchSnapshot(live.matchId()));
 
     }
+
+    @Test
+    void snapshotGetOneToZeroWhenFirstPlayerWinOneSet() {
+        LiveMatchStorage storage = new LiveMatchStorage();
+        LiveMatch live = storage.addLiveMatch("Ivan", "Petr");
+        MatchService service = new MatchService(storage);
+
+        scoreFreshSet(live.match(), GamePlayer.FIRST);
+
+        assertEquals(
+                new MatchSnapshot(new PlayerSnapshot("Ivan", 0, 0, 1, null),
+                        new PlayerSnapshot("Petr", 0, 0, 0, null), null),
+                service.getMatchSnapshot(live.matchId()));
+
+    }
+
+    @Test
+    void snapshotGetWinnerWhenFirstPlayerWinMatch(){
+        LiveMatchStorage storage = new LiveMatchStorage();
+        LiveMatch live = storage.addLiveMatch("Ivan", "Petr");
+        MatchService service = new MatchService(storage);
+
+        scoreFreshSet(live.match(), GamePlayer.FIRST);
+        scoreFreshSet(live.match(), GamePlayer.FIRST);
+
+        assertEquals("Ivan", service.getMatchSnapshot(live.matchId()).winnerName());
+    }
+
+    @Test
+    void snapshotGetWinnerWhenSecondPlayerWinMatch(){
+        LiveMatchStorage storage = new LiveMatchStorage();
+        LiveMatch live = storage.addLiveMatch("Ivan", "Petr");
+        MatchService service = new MatchService(storage);
+
+        scoreFreshSet(live.match(), GamePlayer.SECOND);
+        scoreFreshSet(live.match(), GamePlayer.SECOND);
+
+        assertEquals("Petr", service.getMatchSnapshot(live.matchId()).winnerName());
+    }
+
+    @Test
+    void snapshotGetFourPointsSixGamesTwoSetsWhenFirstPlayerWinMatch(){
+        LiveMatchStorage storage = new LiveMatchStorage();
+        LiveMatch live = storage.addLiveMatch("Ivan", "Petr");
+        MatchService service = new MatchService(storage);
+
+        scoreFreshSet(live.match(), GamePlayer.FIRST);
+        scoreFreshSet(live.match(), GamePlayer.FIRST);
+
+        assertEquals(new MatchSnapshot(new PlayerSnapshot("Ivan", 4, 6, 2, null),
+                        new PlayerSnapshot("Petr", 0, 0, 0, null), "Ivan"),
+                service.getMatchSnapshot(live.matchId()));
+    }
 }
